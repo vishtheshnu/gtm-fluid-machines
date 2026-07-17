@@ -2,6 +2,7 @@ package com.vnator.gtfrivolous.common.data.recipe;
 
 import com.gregtechceu.gtceu.api.data.chemical.material.stack.MaterialEntry;
 import com.gregtechceu.gtceu.api.data.tag.TagPrefix;
+import com.gregtechceu.gtceu.data.recipe.CustomTags;
 import com.gregtechceu.gtceu.data.recipe.VanillaRecipeHelper;
 import com.gregtechceu.gtceu.data.recipe.misc.MetaTileEntityLoader;
 
@@ -37,7 +38,7 @@ public class MachineRecipes {
                 "TTT", "TwT", "TTT", 'T', new MaterialEntry(TagPrefix.plate, FrivolousMaterials.TERRA_STEEL));
 
         MetaTileEntityLoader.registerMachineRecipe(provider, false, FrivolousMachines.magicHulls, "PLP", "CHC", 'P',
-                HULL_PLATE, 'L', PLATE, 'C', CABLE,
+                HULL_PLATE, 'L', CustomTags.LV_CIRCUITS, 'C', CABLE,
                 'H', CASING);
     }
 }

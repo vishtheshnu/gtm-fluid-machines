@@ -251,7 +251,7 @@ public class FrivolousMachines {
                     .rotationState(RotationState.ALL)
                     .model(createOverlayTieredHullMachineModel(GTCEu.id("block/machine/part/hull"), tier))
                     .modelProperty(IS_FORMED, false)
-                    .langValue("%s §fMagical Machine Hull".formatted(VN[tier].toLowerCase(Locale.ROOT)))
+                    .langValue("%s §fMagical Machine Hull".formatted(VN[tier].toUpperCase(Locale.ROOT)))
                     .tooltips(Component.translatable("gtceu.machine.hull.tooltip"))
                     .register(),
             1, 2);

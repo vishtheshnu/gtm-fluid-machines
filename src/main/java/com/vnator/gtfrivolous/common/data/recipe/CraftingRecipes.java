@@ -30,7 +30,7 @@ public class CraftingRecipes {
                 "SLS", "LLL", "SLS",
                 'S', Items.STICK, 'L', Items.OAK_LEAVES);
 
-        VanillaRecipeHelper.addShapedRecipe(provider, "botanic_circuit", LV_BOTANIC_CIRCUIT.asStack(),
+        VanillaRecipeHelper.addShapedRecipe(provider, "botanic_circuit", LV_BOTANIC_CIRCUIT.asStack(2),
                 "RPR", "VBV", "WWW", 'R', GTItems.RESISTOR, 'P', new MaterialEntry(TagPrefix.plate, MANA_STEEL),
                 'V', MANAGLASS_VACUUM_TUBE, 'B', LIVINGWOOD_PRINTED_CIRCUIT_BOARD, 'W',
                 new MaterialEntry(TagPrefix.cableGtSingle, RedAlloy));

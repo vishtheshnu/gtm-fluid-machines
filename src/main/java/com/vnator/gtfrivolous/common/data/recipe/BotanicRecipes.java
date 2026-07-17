@@ -20,12 +20,10 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 import static com.gregtechceu.gtceu.common.data.GTMaterials.*;
-import static com.gregtechceu.gtceu.common.data.GTMaterials.Chalcopyrite;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.Cinnabar;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.Coal;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.Diamond;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.Graphite;
-import static com.gregtechceu.gtceu.common.data.GTMaterials.Pyrite;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.Redstone;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.Ruby;
 import static com.gregtechceu.gtceu.common.data.GTMaterials.Sphalerite;
@@ -105,10 +103,15 @@ public class BotanicRecipes {
         GREENHOUSE_IO.put(Items.PUMPKIN_SEEDS, List.of(Items.PUMPKIN));
         GREENHOUSE_IO.put(Items.TORCHFLOWER_SEEDS, List.of(Items.TORCHFLOWER));
 
-        ORECHID_IO.put(Items.STONE, List.of(Iron, Pyrite, Copper, Chalcopyrite));
-        ORECHID_IO.put(Items.ANDESITE, List.of(Sphalerite, Pyrite, Sulfur));
+        // ORECHID_IO.put(Items.STONE, List.of(Iron, Pyrite, Copper, Chalcopyrite));
+        // ORECHID_IO.put(Items.ANDESITE, List.of(Sphalerite, Pyrite, Sulfur));
+        // ORECHID_IO.put(Items.GRAVEL, List.of(Coal, Graphite, Diamond));
+        // ORECHID_IO.put(Items.SAND, List.of(Redstone, Ruby, Cinnabar));
+        // ORECHID_IO.put(Items.COBBLESTONE, List.of(Sphalerite, Nickel, Cobaltite, Realgar));
+        ORECHID_IO.put(Items.COBBLESTONE, List.of(Iron, Tin, Gold));
         ORECHID_IO.put(Items.GRAVEL, List.of(Coal, Graphite, Diamond));
         ORECHID_IO.put(Items.SAND, List.of(Redstone, Ruby, Cinnabar));
-        ORECHID_IO.put(Items.COBBLESTONE, List.of(Sphalerite, Nickel, Cobaltite, Realgar));
+        ORECHID_IO.put(Items.ANDESITE, List.of(Copper, Cobalt, Nickel));
+        ORECHID_IO.put(Items.GRANITE, List.of(Sphalerite, Realgar, Sulfur));
     }
 }
