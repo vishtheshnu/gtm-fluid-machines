@@ -17,6 +17,7 @@ public class FrivolousRecipes {
         AlloySmelterRecipes.init(provider);
         AssemblerRecipes.init(provider);
         BreweryRecipes.init(provider);
+        CircuitAssemblerRecipes.init(provider);
         ChemicalReactorRecipes.init(provider);
         FermenterRecipes.init(provider);
         MaceratorRecipes.init(provider);

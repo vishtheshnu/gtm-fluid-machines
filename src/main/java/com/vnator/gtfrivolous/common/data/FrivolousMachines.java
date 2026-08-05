@@ -30,6 +30,7 @@ import com.vnator.gtfrivolous.GTFrivolous;
 import com.vnator.gtfrivolous.api.machine.botania_mana.BotanicHatch;
 import com.vnator.gtfrivolous.api.machine.botania_mana.BotanicMachine;
 import com.vnator.gtfrivolous.api.machine.botania_mana.ManaPoolBindableMachine;
+import com.vnator.gtfrivolous.api.machine.frivolous.PrimitiveBlockBreakerMachine;
 import com.vnator.gtfrivolous.api.machine.frivolous.StrainerMachine;
 import com.vnator.gtfrivolous.api.machine.gtbridge.FrivolousRecipeTypes;
 import com.vnator.gtfrivolous.api.machine.multiblock.BotaniaWorkableMultiblockMachine;
@@ -42,8 +43,10 @@ import vazkii.botania.common.block.block_entity.BotaniaBlockEntities;
 import java.util.*;
 import java.util.stream.Stream;
 
-import static com.gregtechceu.gtceu.api.GTValues.VN;
+import static com.gregtechceu.gtceu.api.GTValues.*;
+import static com.gregtechceu.gtceu.api.GTValues.LV;
 import static com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.IS_FORMED;
+import static com.gregtechceu.gtceu.common.data.machines.GTMachineUtils.registerTieredMachines;
 import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.OVERLAY_ITEM_HATCH;
 import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.casingTextures;
 import static com.vnator.gtfrivolous.GTFrivolous.REGISTRATE;
@@ -96,6 +99,24 @@ public class FrivolousMachines {
                                                                              // create wood machine textures
                             GTCEu.id("block/machines/forge_hammer"))
                     .tooltips(new Component[] { Component.translatable("gtfrivolous.machine.dirt_sifter.tooltip") })
+                    .register(),
+            1);
+
+    public static final MachineDefinition[] BLOCK_BREAKER = GTMachineUtils.registerTieredMachines(
+            REGISTRATE, "block_breaker",
+            PrimitiveBlockBreakerMachine::new,
+            (tier, builder) -> builder
+                    .langValue("Block Breaker")
+                    // .editableUI(StrainerMachine.EDITABLE_UI_CREATOR.apply(GTCEu.id("dift_sifter"),
+                    // FrivolousRecipeTypes.DIRT_SIFTER))
+                    .rotationState(RotationState.ALL)
+                    // .recipeType(FrivolousRecipeTypes.DIRT_SIFTER)
+                    // .recipeModifier(GTRecipeModifiers.OC_NON_PERFECT)
+                    .workableCasingModel(
+                            GTFrivolous.id("block/casings/voltage/lv/side"),
+                            GTCEu.id("block/machines/block_breaker"))
+                    .tooltips(new Component[] {
+                            Component.translatable("gtfrivolous.machine.primitive_block_breaker.tooltip") })
                     .register(),
             1);
 
@@ -274,6 +295,9 @@ public class FrivolousMachines {
             GTRecipeTypes.FERMENTING_RECIPES, 1, 2);
     public static final MachineDefinition[] botanicLathe = generateBotanicMachines("lathe", GTRecipeTypes.LATHE_RECIPES,
             1, 2);
+    public static final MachineDefinition[] botanicMacerator = generateBotanicMachines("macerator",
+            GTRecipeTypes.MACERATOR_RECIPES,
+            1, 2);
     public static final MachineDefinition[] botanicMixer = generateBotanicMachines("mixer", GTRecipeTypes.MIXER_RECIPES,
             1, 2);
     public static final MachineDefinition[] botanicPolarizer = generateBotanicMachines("polarizer",
@@ -283,7 +307,7 @@ public class FrivolousMachines {
 
     public static final List<MachineDefinition[]> botanicMachines = List.of(
             botanicCentrifuge, botanicAlloySmelter, botanicAssembler, botanicBender, botanicChemicalReactor,
-            botanicCompressor, botanicElectrolyzer, botanicFermenter, botanicLathe, botanicMixer,
+            botanicCompressor, botanicElectrolyzer, botanicFermenter, botanicLathe, botanicMacerator, botanicMixer,
             botanicPolarizer, botanicWiremill);
 
     public static Component[] tooltipsBotanic(int tier, GTRecipeType recipeType, boolean input) {

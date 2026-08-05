@@ -25,6 +25,16 @@ public class AssemblerRecipes {
                 .EUt(7)
                 .save(provider);
 
+        GTRecipeTypes.ASSEMBLER_RECIPES.recipeBuilder("managlass_vacuum_tube")
+                .inputItems(FrivolousItems.MANAGLASS_TUBE)
+                .inputItems(TagPrefix.bolt, FrivolousMaterials.MANA_STEEL)
+                .inputItems(TagPrefix.wireGtSingle, GTMaterials.RedAlloy, 2)
+                .outputItems(FrivolousItems.MANAGLASS_VACUUM_TUBE.asStack(2))
+                .circuitMeta(1)
+                .EUt(7)
+                .duration(120)
+                .save(provider);
+
         GTRecipeTypes.ASSEMBLER_RECIPES.recipeBuilder("transistor")
                 .inputItems(GTItems.SILICON_WAFER)
                 .inputItems(TagPrefix.wireFine, GTMaterials.Tin, 4)
